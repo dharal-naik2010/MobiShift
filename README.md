@@ -35,6 +35,8 @@ unzip -q 5Gdataset.zip && cd 5Gdataset-master && unzip -q 5G-production-dataset.
 .venv/bin/python -m sim.run --speed 120 --hys 3 --ttt 320          # fixed speed (prototype model)
 .venv/bin/python -m sim.run --reproduce-prototype                  # the Review 1 feasibility result
 .venv/bin/python -m sim.sweep                                      # A3 parameter sweep -> results/
+.venv/bin/python -m features.build_dataset                         # simulated dataset -> data/generated/
+.venv/bin/python -m features.real_traces                           # real 5G traces -> data/real/
 ```
 
 Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhattan grid,
@@ -44,8 +46,8 @@ Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhatt
 
 | Path | What |
 |---|---|
-| `sim/` | Simulator: `config.py` (all parameters), `channel.py` (layout, path loss, shadowing, SINR), `mobility.py` (3 models), `handover.py` (A3, RLF types, ping-pong), `kpi.py` (incl. throughput), `run.py`, `sweep.py` |
-| `features/` | Data contract (`schema.py`) and dataset builder |
+| `sim/` | Simulator: `config.py` (all parameters), `channel.py` (layout, path loss, shadowing, SINR), `mobility.py` (3 models), `handover.py` (A3, RLF types, ping-pong), `kpi.py` (incl. throughput), `logger.py` (per-step log), `run.py`, `sweep.py` |
+| `features/` | Data contract (`schema.py`), labels and splits (`common.py`), simulated (`build_dataset.py`) and real (`real_traces.py`) dataset builders |
 | `models/` | Model ladder (LR, RF/XGBoost, GRU); `predictor.py` is the interface |
 | `controller/` | MobiShift controller (`mobishift.py`) and experiments |
 | `demo/` | Animated demo for Review 2 |

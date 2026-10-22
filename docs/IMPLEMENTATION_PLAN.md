@@ -7,7 +7,7 @@
 |---|---|---|---|
 | **0** Setup + Review 1 | 16–18 Oct | Present the plan; set up repo and tools | ✅ Deck submitted, repo, environment |
 | **1** Simulator + baseline | 22–23 Oct | Full simulator; find the best fixed A3 setting | ✅ `sim/` complete, sweep results in `results/` |
-| **2** Dataset | 24 Oct | Labelled data from simulation + real traces | Parquet files, feature pipeline |
+| **2** Dataset | 23 Oct | Labelled data from simulation + real traces | ✅ Parquet files, feature pipeline |
 | **3** Models + controller | 25–26 Oct | LR → RF/XGBoost (GRU only if time allows); controller | Trained models, `controller/` |
 | **4** Integration + experiments | 27 Oct | MobiShift vs baseline, all scenarios | Result tables + charts |
 | **5** Review 2 package | 28–29 Oct | Demo, deck, docs, rehearsal | Review 2 PPT, demo, README |
@@ -88,7 +88,7 @@ Findings that shape Phase 3:
 
 ---
 
-## Phase 2: Dataset (21–23 Oct) — owner M2, M1 supports
+## Phase 2: Dataset (23 Oct) ✅ done
 
 | Task | Details |
 |---|---|
@@ -103,6 +103,37 @@ Findings that shape Phase 3:
 **Checks:** positive-label share (expect ~2–10 %), no feature uses the future, real-trace label counts look plausible.
 
 **Done when:** `data/generated/{train,val,test}.parquet` and `data/real/raca_processed.parquet` exist, with a short data summary.
+
+### Phase 2 results (23 Oct)
+
+**Simulated** (`python -m features.build_dataset`, ~10 s): best fixed A3 (5 dB / 80 ms) logged
+every 100 ms; 3 mobility types × 5 seeds (100–104, unused by the sweep) × 50 UEs × 240 s.
+
+| | Rows | Trajectories | Positive (HO within 1 s) |
+|---|---|---|---|
+| train | 1,254,750 | 525 | 12.1 % |
+| val | 272,460 | 114 | 12.3 % |
+| test | 265,290 | 111 | 12.1 % |
+
+By mobility: highway 22 % positive (13,183 HOs), vehicular 12 % (6,885), pedestrian 2 % (1,090).
+The upcoming target is the strongest neighbour (nbr1) in 73–97 % of cases. 17 features
+(`features/schema.py::SIM_FEATURES`), all computed from current and past rows only.
+
+**Real** (`python -m features.real_traces`, ~1 s): 59 drives → 96 LTE/5G-NSA stretches, 82,836
+rows at ~1 s, **1,968 handovers**, 6.2 % positive (HO within 2 s). Split by drive: 41 / 9 / 9.
+
+Decisions and fixes:
+- **Label includes the decision step:** a HO logged on a row executes at the end of that step,
+  so that row is positive with time_to_ho = 0 (otherwise the model sees a contradictory example).
+- **Real handovers use RAWCELLID** (full E-UTRAN cell identity). `CellID` is only the local cell id
+  and missed 198 handovers between base stations that reuse it.
+- Real traces: drops to 3G/2G end a stretch (inter-RAT is out of scope); RSRP outside −140…−44 dBm
+  (logged as −200 when absent) is treated as missing; duplicate timestamps are removed.
+- The positive rate (12 %) is above the 2–10 % first estimate because highway users hand over
+  ~13 times a minute; class weights still matter for pedestrians (2 %).
+
+Files: `data/generated/{train,val,test}.parquet`, `data/real/raca_processed.parquet` (not in git;
+rebuild with the two commands), summaries in `results/dataset_summary_{sim,real}.json`.
 
 ---
 

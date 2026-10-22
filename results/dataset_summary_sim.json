@@ -1,0 +1,99 @@
+{
+  "baseline": {
+    "hys_db": 5.0,
+    "ttt_ms": 80
+  },
+  "horizon_s": 1.0,
+  "features": [
+    "rsrp_serving",
+    "sinr",
+    "nbr1_rsrp",
+    "nbr2_rsrp",
+    "nbr3_rsrp",
+    "margin1",
+    "margin2",
+    "margin3",
+    "d_serving_05",
+    "d_serving_10",
+    "d_margin1_05",
+    "d_margin1_10",
+    "speed",
+    "heading_sin",
+    "heading_cos",
+    "time_in_cell",
+    "ho_count_10s"
+  ],
+  "setup": {
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "n_ue": 50,
+    "duration_s": 240,
+    "mobility": [
+      "pedestrian",
+      "vehicular",
+      "highway"
+    ]
+  },
+  "summary": {
+    "rows": 1792500,
+    "trajectories": 750,
+    "positive_rate": 0.1214,
+    "by_split": {
+      "test": {
+        "rows": 265290,
+        "trajectories": 111,
+        "positive_rate": 0.1205
+      },
+      "train": {
+        "rows": 1254750,
+        "trajectories": 525,
+        "positive_rate": 0.1213
+      },
+      "val": {
+        "rows": 272460,
+        "trajectories": 114,
+        "positive_rate": 0.1226
+      }
+    },
+    "by_mobility": {
+      "highway": {
+        "rows": 597500,
+        "handovers": 13183,
+        "positive_rate": 0.2213,
+        "target_rank_share": {
+          "0": 0.734,
+          "1": 0.156,
+          "2": 0.057,
+          "3": 0.053
+        }
+      },
+      "pedestrian": {
+        "rows": 597500,
+        "handovers": 1090,
+        "positive_rate": 0.02,
+        "target_rank_share": {
+          "0": 0.966,
+          "1": 0.031,
+          "2": 0.002,
+          "3": 0.0
+        }
+      },
+      "vehicular": {
+        "rows": 597500,
+        "handovers": 6885,
+        "positive_rate": 0.1228,
+        "target_rank_share": {
+          "0": 0.819,
+          "1": 0.124,
+          "2": 0.036,
+          "3": 0.021
+        }
+      }
+    }
+  }
+}

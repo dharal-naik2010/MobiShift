@@ -1,0 +1,47 @@
+{
+  "source": "Raca et al., MMSys 2020 (uccmisl/5Gdataset), Driving traces",
+  "kept_modes": [
+    "5G",
+    "LTE"
+  ],
+  "horizon_s": 2.0,
+  "features": [
+    "rsrp",
+    "rsrq",
+    "snr",
+    "speed",
+    "d_rsrp_1",
+    "d_rsrp_2",
+    "d_rsrp_4",
+    "time_in_cell",
+    "ho_count_60s"
+  ],
+  "summary": {
+    "traces": 59,
+    "stretches": 96,
+    "rows": 82836,
+    "handovers": 1968,
+    "positive_rate": 0.0617,
+    "median_sample_gap_s": 1.0,
+    "by_split": {
+      "test": {
+        "traces": 9,
+        "rows": 13087,
+        "handovers": 291,
+        "positive_rate": 0.0578
+      },
+      "train": {
+        "traces": 41,
+        "rows": 57295,
+        "handovers": 1412,
+        "positive_rate": 0.0639
+      },
+      "val": {
+        "traces": 9,
+        "rows": 12454,
+        "handovers": 265,
+        "positive_rate": 0.0556
+      }
+    }
+  }
+}

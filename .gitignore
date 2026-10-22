@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# data and trained models (regenerate locally; too big for git)
+data/
+models/saved/*
+!models/saved/.gitkeep
+
+# macOS / editors
+.DS_Store
+.vscode/
+~$*

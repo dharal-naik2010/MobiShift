@@ -32,6 +32,7 @@ class SimConfig:
     qout_db: float = -6.0           # out-of-sync SINR threshold
     t310_s: float = 1.0             # time below Qout before RLF is declared
     pingpong_window_s: float = 1.0  # return to the previous cell within this time
+    mro_window_s: float = 2.0       # RLF this soon after a HO counts as too-early / wrong-cell
 
     @property
     def noise_dbm(self) -> float:

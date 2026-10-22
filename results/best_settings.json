@@ -1,0 +1,84 @@
+{
+  "cost": "rlf_per_min + 0.5 * pingpong_per_min",
+  "per_mobility": {
+    "highway": {
+      "hys_db": 7.0,
+      "ttt_ms": 40,
+      "rlf_per_min": 0.2007,
+      "pingpong_per_min": 0.5927,
+      "ho_per_min": 11.732,
+      "throughput_mbps": 27.5607,
+      "cost": 0.497
+    },
+    "pedestrian": {
+      "hys_db": 3.0,
+      "ttt_ms": 40,
+      "rlf_per_min": 0.032,
+      "pingpong_per_min": 0.0193,
+      "ho_per_min": 2.3547,
+      "throughput_mbps": 29.4378,
+      "cost": 0.0417
+    },
+    "vehicular": {
+      "hys_db": 5.0,
+      "ttt_ms": 40,
+      "rlf_per_min": 0.0933,
+      "pingpong_per_min": 0.2913,
+      "ho_per_min": 7.8267,
+      "throughput_mbps": 29.2494,
+      "cost": 0.239
+    }
+  },
+  "best_fixed": {
+    "hys_db": 5.0,
+    "ttt_ms": 80,
+    "mean_cost": 0.3837,
+    "per_mobility": {
+      "highway": {
+        "rlf_per_min": 0.1587,
+        "pingpong_per_min": 0.9307,
+        "ho_per_min": 13.21,
+        "throughput_mbps": 27.5186,
+        "cost": 0.624
+      },
+      "pedestrian": {
+        "rlf_per_min": 0.2653,
+        "pingpong_per_min": 0.0,
+        "ho_per_min": 1.1093,
+        "throughput_mbps": 29.1431,
+        "cost": 0.2653
+      },
+      "vehicular": {
+        "rlf_per_min": 0.184,
+        "pingpong_per_min": 0.1553,
+        "ho_per_min": 6.792,
+        "throughput_mbps": 29.0373,
+        "cost": 0.2617
+      }
+    }
+  },
+  "setup": {
+    "seeds": 5,
+    "n_ue": 100,
+    "duration_s": 180,
+    "hys_db": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "ttt_ms": [
+      40,
+      80,
+      160,
+      320,
+      640,
+      1280
+    ]
+  }
+}

@@ -1,19 +1,19 @@
 # MobiShift: Implementation Plan
 
-**Fixed dates:** Review 1 on 18 Oct · Review 2 on 30 Oct · IEEE paper optional (guide approval first)
-**Team:** **M1** simulator · **M2** ML models · **M3** controller, evaluation, demo
+**Fixed dates:** Review 1 on 18 Oct ✅ · Review 2 on 30 Oct · IEEE paper optional (guide approval first)
+**Implementation:** done by one person (Dharal). The M1/M2/M3 labels below just name the work packages.
 
-| Phase | Dates | Goal | Output |
+| Phase | Dates (solo) | Goal | Output |
 |---|---|---|---|
-| **0** Setup + Review 1 | 16–18 Oct | Present the plan; set up repo and tools | Deck submitted, repo, environment ✅ |
-| **1** Simulator + baseline | 19–22 Oct | Full simulator; find the best fixed A3 setting | `sim/` module, sweep results |
-| **2** Dataset | 21–23 Oct | Labelled data from simulation + real traces | Parquet files, feature pipeline |
-| **3** Models + controller | 23–26 Oct | Train the model ladder; build the controller | Trained models, `controller/` |
-| **4** Integration + experiments | 26–28 Oct | MobiShift vs baseline, all scenarios | Result tables + charts |
-| **5** Review 2 package | 28–30 Oct | Demo, deck, docs, rehearsal | Review 2 PPT, demo, README |
+| **0** Setup + Review 1 | 16–18 Oct | Present the plan; set up repo and tools | ✅ Deck submitted, repo, environment |
+| **1** Simulator + baseline | 22–23 Oct | Full simulator; find the best fixed A3 setting | ✅ `sim/` complete, sweep results in `results/` |
+| **2** Dataset | 24 Oct | Labelled data from simulation + real traces | Parquet files, feature pipeline |
+| **3** Models + controller | 25–26 Oct | LR → RF/XGBoost (GRU only if time allows); controller | Trained models, `controller/` |
+| **4** Integration + experiments | 27 Oct | MobiShift vs baseline, all scenarios | Result tables + charts |
+| **5** Review 2 package | 28–29 Oct | Demo, deck, docs, rehearsal | Review 2 PPT, demo, README |
 | **6** Paper (optional) | Nov | IEEE paper, with guide approval | Draft |
 
-Phases 1–3 overlap on purpose, so no one waits on anyone.
+Dropped to fit the solo timeline: the femtocell scenario (paper only). The GRU is optional.
 
 ---
 
@@ -33,7 +33,7 @@ Still to do (all):
 
 ---
 
-## Phase 1: Simulator + baseline (19–22 Oct) — owner M1
+## Phase 1: Simulator + baseline (22–23 Oct) ✅ done
 
 | Day | Task | Details |
 |---|---|---|
@@ -59,6 +59,32 @@ Still to do (all):
 | Ping-pong | Return to previous cell within 1 s | TR 36.839 |
 
 **Done when:** `python -m sim.run --mobility highway --hys 3 --ttt 320` prints KPIs, the sweep heatmaps and the best settings are in `results/`, and `pytest` still passes.
+
+### Phase 1 results (22 Oct)
+
+`python -m sim.sweep`: 54 settings (Hys 0–8 dB × TTT 40–1280 ms) × 3 mobility types × 5 seeds,
+100 UEs × 180 s each, 810 runs in ~17 s. Cost = RLF/min + 0.5 × ping-pong/min.
+Files: `results/sweep_heatmaps.png`, `sweep_summary.csv`, `sweep_runs.csv`, `best_settings.json`.
+
+| | Hys | TTT | RLF/min | Ping-pong/min |
+|---|---|---|---|---|
+| **Best single fixed setting (baseline)** | 5 dB | 80 ms | ped 0.27 · veh 0.18 · hwy 0.16 | ped 0.00 · veh 0.16 · hwy 0.93 |
+| Best for pedestrian | 3 dB | 40 ms | 0.03 | 0.02 |
+| Best for vehicular | 5 dB | 40 ms | 0.09 | 0.29 |
+| Best for highway | 7 dB | 40 ms | 0.20 | 0.59 |
+
+Findings that shape Phase 3:
+- **The best setting differs by mobility type**, so per-class settings beat the single fixed
+  baseline (pedestrian RLF 0.27 → 0.03 per UE-min with its own setting).
+- **The direction is the opposite of the Review 1 "intuition" table.** Fast users want a *larger*
+  Hys (7 dB) with a short TTT: they cross cell edges quickly, so a short TTT keeps the handover
+  on time while the large margin filters shadowing-induced crossings. Slow users want a *smaller*
+  Hys (3 dB): a large margin traps them in a fading serving cell, which causes RLFs.
+  The controller uses the sweep values, not the Review 1 starting values.
+- **TTT 40 ms is best everywhere.** With a 100 ms measurement period, 40 ms means "trigger on
+  the first report that meets A3"; the L3 filter already smooths the measurements.
+- Highway ping-pong stays high even at its best setting (0.59/min), which leaves room for the
+  prediction-based ping-pong guard.
 
 ---
 

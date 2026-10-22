@@ -17,7 +17,7 @@ git clone https://github.com/dharal-naik2010/MobiShift.git && cd MobiShift
 brew install libomp                      # needed by XGBoost on macOS
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q            # 8 sanity tests should pass
+.venv/bin/python -m pytest -q            # all sanity tests should pass
 ```
 
 **Real 5G dataset** (not in git; about 103k rows of driving traces):
@@ -31,28 +31,29 @@ unzip -q 5Gdataset.zip && cd 5Gdataset-master && unzip -q 5G-production-dataset.
 ## Run
 
 ```bash
-.venv/bin/python -m sim.run --speed 120 --hys 3 --ttt 320   # one scenario, prints KPIs
-.venv/bin/python -m sim.run --reproduce-prototype           # the Review 1 feasibility result
+.venv/bin/python -m sim.run --mobility highway --hys 3 --ttt 320   # one scenario, prints KPIs
+.venv/bin/python -m sim.run --speed 120 --hys 3 --ttt 320          # fixed speed (prototype model)
+.venv/bin/python -m sim.run --reproduce-prototype                  # the Review 1 feasibility result
+.venv/bin/python -m sim.sweep                                      # A3 parameter sweep -> results/
 ```
+
+Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhattan grid,
+20–60 km/h), `highway` (Gauss-Markov, 80–120 km/h).
 
 ## Layout
 
-| Path | What | Owner |
-|---|---|---|
-| `sim/` | Simulator: `config.py` (all parameters), `channel.py` (layout, path loss, shadowing, SINR), `mobility.py`, `handover.py` (A3, RLF, ping-pong), `kpi.py`, `run.py` | Member 1 |
-| `features/` | Data contract (`schema.py`) and dataset builder | Member 2 |
-| `models/` | Model ladder (LR, RF/XGBoost, GRU); `predictor.py` is the interface | Member 2 |
-| `controller/` | MobiShift controller (`mobishift.py`) and experiments | Member 3 |
-| `demo/` | Animated demo for Review 2 | Member 3 |
-| `results/` | Tables and charts | All |
-| `tests/` | Sanity tests | All |
-| `review1/` | Review 1 deck, its build script and figures | All |
-| `sim/prototype.py` | Original Review 1 prototype, kept for reference | — |
+| Path | What |
+|---|---|
+| `sim/` | Simulator: `config.py` (all parameters), `channel.py` (layout, path loss, shadowing, SINR), `mobility.py` (3 models), `handover.py` (A3, RLF types, ping-pong), `kpi.py` (incl. throughput), `run.py`, `sweep.py` |
+| `features/` | Data contract (`schema.py`) and dataset builder |
+| `models/` | Model ladder (LR, RF/XGBoost, GRU); `predictor.py` is the interface |
+| `controller/` | MobiShift controller (`mobishift.py`) and experiments |
+| `demo/` | Animated demo for Review 2 |
+| `results/` | Sweep heatmaps, tables, best settings |
+| `tests/` | Sanity tests |
+| `review1/` | Review 1 deck, its build script and figures |
+| `sim/prototype.py` | Original Review 1 prototype, kept for reference |
 
 ## Team
 
-| Member | Role |
-|---|---|
-| [Member 1] | Simulator, parameter sweep, dataset |
-| [Member 2] | Prediction models, real-trace validation |
-| [Member 3] | Controller, evaluation, demo |
+Javin Trivedi · Sania Tanweer · Dharal Naik. Implementation: Dharal Naik.

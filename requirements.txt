@@ -7,3 +7,6 @@ xgboost>=2.1
 torch>=2.4
 pyarrow>=16
 pytest>=8
+streamlit>=1.40      # dashboard (demo/app.py)
+plotly>=6.0
+kaleido>=1.0         # optional: export dashboard charts as images

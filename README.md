@@ -28,6 +28,20 @@ curl -L -o 5Gdataset.zip https://github.com/uccmisl/5Gdataset/archive/refs/heads
 unzip -q 5Gdataset.zip && cd 5Gdataset-master && unzip -q 5G-production-dataset.zip -x "__MACOSX/*"
 ```
 
+## Dashboard (for evaluators)
+
+```bash
+.venv/bin/streamlit run demo/app.py        # opens http://localhost:8501 in the browser
+```
+
+Six pages: **Overview** (headline result), **Live simulation** (baseline A3 vs MobiShift on the same
+1–240 users, animated cell map plus one user's signal, handovers and predicted probability; either an
+*automated scenario* from a mobility model or a *manual setup* where you choose the speed, the distance
+each user travels and the baseline's Hys/TTT, including the four Review 1 settings), **Results**
+(all six schemes, interactive charts), **Prediction models**, **Parameter sweep** and **Real 5G traces**.
+It reads `results/` and the trained models, so run the pipeline below first (or at least the
+model training, `controller.tune` and `controller.experiment` steps).
+
 ## Run
 
 ```bash
@@ -37,7 +51,16 @@ unzip -q 5Gdataset.zip && cd 5Gdataset-master && unzip -q 5G-production-dataset.
 .venv/bin/python -m sim.sweep                                      # A3 parameter sweep -> results/
 .venv/bin/python -m features.build_dataset                         # simulated dataset -> data/generated/
 .venv/bin/python -m features.real_traces                           # real 5G traces -> data/real/
+.venv/bin/python -m models.train_classic --data sim                # model ladder -> models/saved/, results/
+.venv/bin/python -m models.train_classic --data real
+.venv/bin/python -m models.train_gru --data sim                    # GRU (needs train_classic first)
+.venv/bin/python -m models.train_gru --data real
+.venv/bin/python -m controller.tune                                # controller settings on validation seeds
+.venv/bin/python -m controller.experiment                          # final comparison on test seeds -> results/
 ```
+
+Final results (test seeds 300–304): [results/experiment_summary.md](results/experiment_summary.md);
+details and findings per phase in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhattan grid,
 20–60 km/h), `highway` (Gauss-Markov, 80–120 km/h).
@@ -48,10 +71,10 @@ Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhatt
 |---|---|
 | `sim/` | Simulator: `config.py` (all parameters), `channel.py` (layout, path loss, shadowing, SINR), `mobility.py` (3 models), `handover.py` (A3, RLF types, ping-pong), `kpi.py` (incl. throughput), `logger.py` (per-step log), `run.py`, `sweep.py` |
 | `features/` | Data contract (`schema.py`), labels and splits (`common.py`), simulated (`build_dataset.py`) and real (`real_traces.py`) dataset builders |
-| `models/` | Model ladder (LR, RF/XGBoost, GRU); `predictor.py` is the interface |
-| `controller/` | MobiShift controller (`mobishift.py`) and experiments |
-| `demo/` | Animated demo for Review 2 |
-| `results/` | Sweep heatmaps, tables, best settings |
+| `models/` | Model ladder: `train_classic.py` (rule, LR, RF, XGBoost), `train_gru.py` (GRU); `predictor.py` loads models for the controller |
+| `controller/` | Time-stepped engine (`engine.py`), policies and schemes (`mobishift.py`), tuning (`tune.py`), final experiment (`experiment.py`) |
+| `demo/` | Streamlit dashboard: `app.py` (entry), `pages.py`, `viz.py` (Plotly figures), `live.py` (live runs) |
+| `results/` | Sweep heatmaps, model and experiment tables, charts (`fig_*.png`), chosen settings |
 | `tests/` | Sanity tests |
 | `review1/` | Review 1 deck, its build script and figures |
 | `sim/prototype.py` | Original Review 1 prototype, kept for reference |

@@ -1,0 +1,321 @@
+{
+  "cost": "rlf_per_min + 0.5 * return5s_per_min",
+  "runs_per_scheme": 15,
+  "schemes": {
+    "baseline": {
+      "label": "Baseline A3 (best fixed)",
+      "rlf_per_min": 0.3403,
+      "pingpong_per_min": 0.2163,
+      "return5s_per_min": 1.265,
+      "return10s_per_min": 1.4783,
+      "ho_per_min": 5.9417,
+      "throughput_mbps": 29.1269,
+      "outage_ratio": 0.0799,
+      "too_late_per_min": 0.2897,
+      "too_early_per_min": 0.005,
+      "wrong_cell_per_min": 0.0427,
+      "other_per_min": 0.003,
+      "cost": 0.9728,
+      "change_vs_baseline_pct": {
+        "cost": 0.0,
+        "rlf_per_min": 0.0,
+        "pingpong_per_min": 0.0,
+        "return5s_per_min": 0.0,
+        "return10s_per_min": 0.0,
+        "ho_per_min": 0.0,
+        "throughput_mbps": 0.0
+      },
+      "paired_wins_vs_baseline": "0/15",
+      "by_mobility": {
+        "highway": {
+          "cost": 1.5755,
+          "rlf_per_min": 0.201,
+          "pingpong_per_min": 0.6,
+          "return5s_per_min": 2.749
+        },
+        "pedestrian": {
+          "cost": 0.491,
+          "rlf_per_min": 0.488,
+          "pingpong_per_min": 0.0,
+          "return5s_per_min": 0.006
+        },
+        "vehicular": {
+          "cost": 0.852,
+          "rlf_per_min": 0.332,
+          "pingpong_per_min": 0.049,
+          "return5s_per_min": 1.04
+        }
+      }
+    },
+    "speed_only": {
+      "label": "Speed-only",
+      "rlf_per_min": 0.326,
+      "pingpong_per_min": 0.086,
+      "return5s_per_min": 0.984,
+      "return10s_per_min": 1.2453,
+      "ho_per_min": 5.4103,
+      "throughput_mbps": 29.1343,
+      "outage_ratio": 0.0796,
+      "too_late_per_min": 0.2547,
+      "too_early_per_min": 0.0107,
+      "wrong_cell_per_min": 0.0587,
+      "other_per_min": 0.002,
+      "cost": 0.818,
+      "change_vs_baseline_pct": {
+        "cost": -15.9,
+        "rlf_per_min": -4.2,
+        "pingpong_per_min": -60.2,
+        "return5s_per_min": -22.2,
+        "return10s_per_min": -15.8,
+        "ho_per_min": -8.9,
+        "throughput_mbps": 0.0
+      },
+      "paired_wins_vs_baseline": "10/15",
+      "by_mobility": {
+        "highway": {
+          "cost": 1.4065,
+          "rlf_per_min": 0.557,
+          "pingpong_per_min": 0.207,
+          "return5s_per_min": 1.699
+        },
+        "pedestrian": {
+          "cost": 0.1955,
+          "rlf_per_min": 0.089,
+          "pingpong_per_min": 0.002,
+          "return5s_per_min": 0.213
+        },
+        "vehicular": {
+          "cost": 0.852,
+          "rlf_per_min": 0.332,
+          "pingpong_per_min": 0.049,
+          "return5s_per_min": 1.04
+        }
+      }
+    },
+    "speed_guard": {
+      "label": "Speed + guard",
+      "rlf_per_min": 0.3657,
+      "pingpong_per_min": 0.0453,
+      "return5s_per_min": 0.8393,
+      "return10s_per_min": 1.1003,
+      "ho_per_min": 5.295,
+      "throughput_mbps": 29.0982,
+      "outage_ratio": 0.0814,
+      "too_late_per_min": 0.2807,
+      "too_early_per_min": 0.0227,
+      "wrong_cell_per_min": 0.0603,
+      "other_per_min": 0.002,
+      "cost": 0.7853,
+      "change_vs_baseline_pct": {
+        "cost": -19.3,
+        "rlf_per_min": 7.4,
+        "pingpong_per_min": -79.0,
+        "return5s_per_min": -33.6,
+        "return10s_per_min": -25.6,
+        "ho_per_min": -10.9,
+        "throughput_mbps": -0.1
+      },
+      "paired_wins_vs_baseline": "15/15",
+      "by_mobility": {
+        "highway": {
+          "cost": 1.342,
+          "rlf_per_min": 0.623,
+          "pingpong_per_min": 0.117,
+          "return5s_per_min": 1.438
+        },
+        "pedestrian": {
+          "cost": 0.189,
+          "rlf_per_min": 0.094,
+          "pingpong_per_min": 0.0,
+          "return5s_per_min": 0.19
+        },
+        "vehicular": {
+          "cost": 0.825,
+          "rlf_per_min": 0.38,
+          "pingpong_per_min": 0.019,
+          "return5s_per_min": 0.89
+        }
+      }
+    },
+    "ml_only": {
+      "label": "ML-only (XGBoost)",
+      "rlf_per_min": 0.3403,
+      "pingpong_per_min": 0.2163,
+      "return5s_per_min": 1.265,
+      "return10s_per_min": 1.4783,
+      "ho_per_min": 5.9417,
+      "throughput_mbps": 29.1269,
+      "outage_ratio": 0.0799,
+      "too_late_per_min": 0.2897,
+      "too_early_per_min": 0.005,
+      "wrong_cell_per_min": 0.0427,
+      "other_per_min": 0.003,
+      "cost": 0.9728,
+      "change_vs_baseline_pct": {
+        "cost": 0.0,
+        "rlf_per_min": 0.0,
+        "pingpong_per_min": 0.0,
+        "return5s_per_min": 0.0,
+        "return10s_per_min": 0.0,
+        "ho_per_min": 0.0,
+        "throughput_mbps": 0.0
+      },
+      "paired_wins_vs_baseline": "0/15",
+      "by_mobility": {
+        "highway": {
+          "cost": 1.5755,
+          "rlf_per_min": 0.201,
+          "pingpong_per_min": 0.6,
+          "return5s_per_min": 2.749
+        },
+        "pedestrian": {
+          "cost": 0.491,
+          "rlf_per_min": 0.488,
+          "pingpong_per_min": 0.0,
+          "return5s_per_min": 0.006
+        },
+        "vehicular": {
+          "cost": 0.852,
+          "rlf_per_min": 0.332,
+          "pingpong_per_min": 0.049,
+          "return5s_per_min": 1.04
+        }
+      }
+    },
+    "mobishift": {
+      "label": "MobiShift (XGBoost)",
+      "rlf_per_min": 0.2773,
+      "pingpong_per_min": 0.066,
+      "return5s_per_min": 0.987,
+      "return10s_per_min": 1.2653,
+      "ho_per_min": 5.852,
+      "throughput_mbps": 29.1723,
+      "outage_ratio": 0.077,
+      "too_late_per_min": 0.1923,
+      "too_early_per_min": 0.024,
+      "wrong_cell_per_min": 0.0573,
+      "other_per_min": 0.0037,
+      "cost": 0.7708,
+      "change_vs_baseline_pct": {
+        "cost": -20.8,
+        "rlf_per_min": -18.5,
+        "pingpong_per_min": -69.5,
+        "return5s_per_min": -22.0,
+        "return10s_per_min": -14.4,
+        "ho_per_min": -1.5,
+        "throughput_mbps": 0.2
+      },
+      "paired_wins_vs_baseline": "15/15",
+      "by_mobility": {
+        "highway": {
+          "cost": 1.3145,
+          "rlf_per_min": 0.451,
+          "pingpong_per_min": 0.17,
+          "return5s_per_min": 1.727
+        },
+        "pedestrian": {
+          "cost": 0.189,
+          "rlf_per_min": 0.094,
+          "pingpong_per_min": 0.0,
+          "return5s_per_min": 0.19
+        },
+        "vehicular": {
+          "cost": 0.809,
+          "rlf_per_min": 0.287,
+          "pingpong_per_min": 0.028,
+          "return5s_per_min": 1.044
+        }
+      },
+      "vs_speed_guard": {
+        "mean_cost_diff": -0.0145,
+        "paired_wins": "7/15",
+        "rlf_change_pct": -24.2
+      }
+    },
+    "mobishift_gru": {
+      "label": "MobiShift (GRU)",
+      "rlf_per_min": 0.2613,
+      "pingpong_per_min": 0.068,
+      "return5s_per_min": 1.033,
+      "return10s_per_min": 1.3173,
+      "ho_per_min": 5.9637,
+      "throughput_mbps": 29.1907,
+      "outage_ratio": 0.076,
+      "too_late_per_min": 0.1777,
+      "too_early_per_min": 0.024,
+      "wrong_cell_per_min": 0.0563,
+      "other_per_min": 0.0033,
+      "cost": 0.7778,
+      "change_vs_baseline_pct": {
+        "cost": -20.0,
+        "rlf_per_min": -23.2,
+        "pingpong_per_min": -68.6,
+        "return5s_per_min": -18.3,
+        "return10s_per_min": -10.9,
+        "ho_per_min": 0.4,
+        "throughput_mbps": 0.2
+      },
+      "paired_wins_vs_baseline": "14/15",
+      "by_mobility": {
+        "highway": {
+          "cost": 1.3145,
+          "rlf_per_min": 0.451,
+          "pingpong_per_min": 0.17,
+          "return5s_per_min": 1.727
+        },
+        "pedestrian": {
+          "cost": 0.2035,
+          "rlf_per_min": 0.09,
+          "pingpong_per_min": 0.0,
+          "return5s_per_min": 0.227
+        },
+        "vehicular": {
+          "cost": 0.8155,
+          "rlf_per_min": 0.243,
+          "pingpong_per_min": 0.034,
+          "return5s_per_min": 1.145
+        }
+      },
+      "vs_speed_guard": {
+        "mean_cost_diff": -0.0075,
+        "paired_wins": "6/15",
+        "rlf_change_pct": -28.5
+      }
+    }
+  },
+  "setup": {
+    "test_seeds": [
+      300,
+      301,
+      302,
+      303,
+      304
+    ],
+    "n_ue": 50,
+    "duration_s": 240,
+    "settings": {
+      "baseline": {},
+      "speed_only": {},
+      "speed_guard": {
+        "guard_s": 3.0,
+        "guard_margin_db": 2.0
+      },
+      "ml_only": {
+        "threshold": 0.75,
+        "relief_db": 0.0
+      },
+      "mobishift": {
+        "threshold": 0.95,
+        "relief_db": 1.0,
+        "guard_s": 3.0,
+        "guard_margin_db": 2.0
+      },
+      "mobishift_gru": {
+        "threshold": 0.75,
+        "relief_db": 1.0,
+        "guard_s": 3.0,
+        "guard_margin_db": 2.0
+      }
+    }
+  }
+}

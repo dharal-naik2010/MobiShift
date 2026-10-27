@@ -1,0 +1,119 @@
+{
+  "data": "sim",
+  "horizon_s": 1.0,
+  "features": [
+    "rsrp_serving",
+    "sinr",
+    "nbr1_rsrp",
+    "nbr2_rsrp",
+    "nbr3_rsrp",
+    "margin1",
+    "margin2",
+    "margin3",
+    "d_serving_05",
+    "d_serving_10",
+    "d_margin1_05",
+    "d_margin1_10",
+    "speed",
+    "heading_sin",
+    "heading_cos",
+    "time_in_cell",
+    "ho_count_10s"
+  ],
+  "best_model": "xgboost",
+  "threshold": 0.787722647190094,
+  "model_file": "sim_ho.json",
+  "results": [
+    {
+      "model": "rule",
+      "threshold": 1.456,
+      "precision": 0.488,
+      "recall": 0.5168,
+      "f1": 0.502,
+      "val_f1": 0.4971,
+      "pr_auc": 0.5454,
+      "roc_auc": 0.8726,
+      "handovers": 2687,
+      "detection_rate": 1.0,
+      "mean_lead_s": 0.5019,
+      "inference_us_per_sample": 0.001,
+      "f1_highway": 0.543,
+      "f1_pedestrian": 0.2362,
+      "f1_vehicular": 0.5612,
+      "train_s": 0.1262
+    },
+    {
+      "model": "logreg",
+      "threshold": 0.757,
+      "precision": 0.5134,
+      "recall": 0.67,
+      "f1": 0.5814,
+      "val_f1": 0.5754,
+      "pr_auc": 0.6136,
+      "roc_auc": 0.9248,
+      "handovers": 2687,
+      "detection_rate": 0.9937,
+      "mean_lead_s": 0.6678,
+      "inference_us_per_sample": 0.0108,
+      "f1_highway": 0.6028,
+      "f1_pedestrian": 0.2771,
+      "f1_vehicular": 0.5465,
+      "train_s": 0.5163
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.7517,
+      "precision": 0.5474,
+      "recall": 0.6542,
+      "f1": 0.5961,
+      "val_f1": 0.5863,
+      "pr_auc": 0.6558,
+      "roc_auc": 0.9332,
+      "handovers": 2687,
+      "detection_rate": 1.0,
+      "mean_lead_s": 0.6566,
+      "inference_us_per_sample": 0.3771,
+      "f1_highway": 0.6169,
+      "f1_pedestrian": 0.4145,
+      "f1_vehicular": 0.5706,
+      "train_s": 12.6138
+    },
+    {
+      "model": "xgboost",
+      "threshold": 0.7877,
+      "precision": 0.5507,
+      "recall": 0.6483,
+      "f1": 0.5955,
+      "val_f1": 0.5874,
+      "pr_auc": 0.6571,
+      "roc_auc": 0.9334,
+      "handovers": 2687,
+      "detection_rate": 1.0,
+      "mean_lead_s": 0.6514,
+      "inference_us_per_sample": 0.0304,
+      "f1_highway": 0.6159,
+      "f1_pedestrian": 0.4307,
+      "f1_vehicular": 0.5698,
+      "train_s": 2.4391
+    }
+  ],
+  "target_model": {
+    "model_file": "sim_target.json",
+    "accuracy": 0.7567026524630014,
+    "strongest_neighbour_baseline": 0.7576320869378709,
+    "by_mobility": {
+      "highway": {
+        "model": 0.7158616078890189,
+        "strongest_neighbour": 0.7173101565546827
+      },
+      "pedestrian": {
+        "model": 0.9792979297929792,
+        "strongest_neighbour": 0.9801980198019802
+      },
+      "vehicular": {
+        "model": 0.8111958716625532,
+        "strongest_neighbour": 0.8110836885797622
+      }
+    }
+  }
+}

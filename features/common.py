@@ -48,19 +48,28 @@ def assign_splits(df: pd.DataFrame, traj_col: str, strata_col: str | None = None
 
 
 def make_windows(df: pd.DataFrame, features: list[str], traj_col: str,
-                 steps: int, label_cols=("ho_next",)):
+                 steps: int, label_cols=("ho_next",), keep=None):
     """Sliding windows of the last `steps` rows per trajectory, for sequence models.
 
-    Returns X (n, steps, n_features) and one array per label column, aligned to the last
-    row of each window. Trajectories shorter than `steps` give no windows.
+    Returns X (n, steps, n_features), a dict with one array per label column, and the
+    positional row index (into `df`) of the last row of each window. Trajectories shorter than
+    `steps` give no windows. `keep`, if given, is a boolean array over `df` rows: only windows
+    whose last row is kept are returned (used to subsample training windows).
     """
-    xs, ys = [], {c: [] for c in label_cols}
-    for _, g in df.groupby(traj_col, sort=False):
-        a = g[features].to_numpy(np.float32)
-        if len(a) < steps:
+    xs, idx, ys = [], [], {c: [] for c in label_cols}
+    pos = np.arange(len(df))
+    keep = np.ones(len(df), bool) if keep is None else np.asarray(keep, bool)
+    for _, rows in df.groupby(traj_col, sort=False).indices.items():
+        if len(rows) < steps:
             continue
-        xs.append(np.lib.stride_tricks.sliding_window_view(a, steps, axis=0).transpose(0, 2, 1))
+        a = df.iloc[rows][features].to_numpy(np.float32)
+        last = rows[steps - 1:]
+        k = keep[last]
+        w = np.lib.stride_tricks.sliding_window_view(a, steps, axis=0).transpose(0, 2, 1)
+        xs.append(w[k])
+        idx.append(pos[last][k])
         for c in label_cols:
-            ys[c].append(g[c].to_numpy()[steps - 1:])
-    X = np.concatenate(xs) if xs else np.empty((0, steps, len(features)), np.float32)
-    return X, {c: np.concatenate(v) for c, v in ys.items()}
+            ys[c].append(df[c].to_numpy()[last][k])
+    if not xs:
+        return np.empty((0, steps, len(features)), np.float32), {c: np.empty(0) for c in label_cols}, np.empty(0, int)
+    return np.concatenate(xs), {c: np.concatenate(v) for c, v in ys.items()}, np.concatenate(idx)

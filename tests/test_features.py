@@ -77,10 +77,14 @@ def test_splits_keep_trajectories_whole():
 
 def test_windows_align_with_last_row():
     df = pd.DataFrame({"traj": [0] * 5 + [1] * 2, "f": np.arange(7.0), "ho_next": [0, 0, 1, 0, 1, 1, 1]})
-    X, y = make_windows(df, ["f"], "traj", steps=3)
+    X, y, idx = make_windows(df, ["f"], "traj", steps=3)
     assert X.shape == (3, 3, 1)                                  # trajectory 1 is too short
     assert X[:, -1, 0].tolist() == [2.0, 3.0, 4.0]
     assert y["ho_next"].tolist() == [1, 0, 1]
+    assert idx.tolist() == [2, 3, 4]
+    keep = np.array([0, 0, 1, 0, 1, 1, 1], bool)                  # subsample by last row
+    X, y, idx = make_windows(df, ["f"], "traj", steps=3, keep=keep)
+    assert idx.tolist() == [2, 4] and X[:, -1, 0].tolist() == [2.0, 4.0]
 
 
 def test_real_trace_parsing(tmp_path):

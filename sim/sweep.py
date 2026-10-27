@@ -1,9 +1,9 @@
 """Parameter sweep: find the best fixed A3 setting (the baseline) and the best per mobility type.
 
-  python -m sim.sweep                 # full sweep: 54 settings × 3 mobility types × 5 seeds
+  python -m sim.sweep                 # full sweep: 66 settings × 3 mobility types × 5 seeds
   python -m sim.sweep --quick         # small smoke test
 
-Cost of a setting = RLF/min + W_PP × ping-pong/min (an RLF counts as 1 / W_PP ping-pongs).
+Cost of a setting: sim.kpi.cost = RLF/min + 0.5 × returns-to-previous-cell-within-5-s/min.
 Outputs in results/: sweep_runs.csv, sweep_summary.csv, best_settings.json, sweep_heatmaps.png
 """
 import argparse
@@ -18,14 +18,13 @@ import pandas as pd
 
 from sim.config import DEFAULT
 from sim.handover import run_a3
-from sim.kpi import summarize
+from sim.kpi import COST, cost, summarize
 from sim.mobility import MOBILITY
 from sim.run import simulate_mobility
 
 RESULTS = Path(__file__).parents[1] / "results"
-HYS_DB = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+HYS_DB = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 TTT_MS = [40, 80, 160, 320, 640, 1280]
-W_PP = 0.5
 
 
 def _job(args):
@@ -46,14 +45,14 @@ def run_sweep(seeds: int, n_ue: int, duration_s: float, workers: int | None = No
     with ProcessPoolExecutor(max_workers=workers) as ex:
         rows = [r for chunk in ex.map(_job, jobs) for r in chunk]
     df = pd.DataFrame(rows)
-    df["cost"] = df["rlf_per_min"] + W_PP * df["pingpong_per_min"]
+    df["cost"] = cost(df["rlf_per_min"], df["return5s_per_min"])
     return df
 
 
 def best_settings(df: pd.DataFrame) -> dict:
     mean = df.groupby(["mobility", "hys_db", "ttt_ms"]).mean(numeric_only=True).reset_index()
-    out = {"cost": f"rlf_per_min + {W_PP} * pingpong_per_min", "per_mobility": {}}
-    keep = ["rlf_per_min", "pingpong_per_min", "ho_per_min", "throughput_mbps", "cost"]
+    out = {"cost": COST, "per_mobility": {}}
+    keep = ["rlf_per_min", "pingpong_per_min", "return5s_per_min", "ho_per_min", "throughput_mbps", "cost"]
     for m, g in mean.groupby("mobility"):
         b = g.loc[g["cost"].idxmin()]
         out["per_mobility"][m] = {"hys_db": float(b.hys_db), "ttt_ms": int(b.ttt_ms),
@@ -75,9 +74,9 @@ def plot_heatmaps(df: pd.DataFrame, best: dict, path: Path):
 
     mean = df.groupby(["mobility", "hys_db", "ttt_ms"]).mean(numeric_only=True)
     metrics = [("rlf_per_min", "RLF per UE-minute", "Blues"),
-               ("pingpong_per_min", "Ping-pong per UE-minute", "Oranges")]
+               ("return5s_per_min", "Returns within 5 s per UE-minute", "Oranges")]
     mobs = list(MOBILITY)
-    fig, axes = plt.subplots(2, 3, figsize=(19, 9.6))
+    fig, axes = plt.subplots(2, 3, figsize=(22, 9.6))
     bf = best["best_fixed"]
     for r, (col, label, cmap) in enumerate(metrics):
         vmax = mean[col].max()
@@ -140,7 +139,7 @@ def main():
     print(f"best fixed setting: Hys {bf['hys_db']:g} dB, TTT {bf['ttt_ms']} ms (mean cost {bf['mean_cost']})")
     for m, pm in best["per_mobility"].items():
         print(f"  best for {m:10s}: Hys {pm['hys_db']:g} dB, TTT {pm['ttt_ms']:4d} ms  "
-              f"RLF/min {pm['rlf_per_min']:.3f}  PP/min {pm['pingpong_per_min']:.3f}")
+              f"RLF/min {pm['rlf_per_min']:.3f}  returns<5s/min {pm['return5s_per_min']:.3f}")
 
 
 if __name__ == "__main__":

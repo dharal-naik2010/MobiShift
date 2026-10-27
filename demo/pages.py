@@ -143,8 +143,7 @@ def pct(x):
 def overview():
     head = read_json("experiment_headline.json")
     best = read_json("best_settings.json")
-    html("<div class='eyebrow'>Wireless Mobile Communication · Review 2</div>"
-         "<div class='hero-title'>Handovers that know <em>how fast you're moving.</em></div>"
+    html("<div class='hero-title'>Handovers that know <em>how fast you're moving.</em></div>"
          "<div class='hero-lede'>Every few seconds, a phone on the move asks the network the same question: "
          "<i>should I switch to the next tower now?</i> Today the network answers it the same way for someone "
          "strolling down the street and for a car doing 120 km/h. So fast users lose the connection before the "

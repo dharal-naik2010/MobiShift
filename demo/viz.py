@@ -114,6 +114,8 @@ def live_map(res, schemes=("baseline", "mobishift"), isd=500.0, stride=None, lab
     steps = res.traj.shape[1]
     stride = stride or max(5, 5 * int(np.ceil(steps / 120 / 5)))
     keys = list(range(0, steps, stride))
+    if keys[-1] != steps - 1:
+        keys.append(steps - 1)                       # always end on the final moment, so totals match the run
     times = np.array(keys) * res.dt
     for c, s in enumerate(schemes, start=1):
         fig.add_trace(go.Scatter(x=hx, y=hy, mode="lines", line=dict(color="#c9d1d6", width=1),

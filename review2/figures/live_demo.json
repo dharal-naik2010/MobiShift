@@ -1,0 +1,18 @@
+{
+  "setup": {
+    "users": 240,
+    "speed_kmh": 60,
+    "distance_m": 1000,
+    "duration_s": 60,
+    "baseline": "4 dB / 640 ms",
+    "seed": 7
+  },
+  "baseline": {
+    "handovers": 1345,
+    "rlf": 417
+  },
+  "mobishift": {
+    "handovers": 2297,
+    "rlf": 54
+  }
+}

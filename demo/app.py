@@ -54,8 +54,9 @@ st.markdown("""
   .h2-sub {color: var(--muted); font-size: 0.93rem; margin-bottom: 0.9rem; max-width: 860px;}
 
   /* hero */
-  .hero-title {font-size: 3.0rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: var(--ink);
-               max-width: 900px;}
+  .hero-title {font-size: clamp(1.6rem, 2.9vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1;
+               color: var(--ink); white-space: nowrap;}
+  @media (max-width: 760px) { .hero-title {white-space: normal;} }
   .hero-title em {font-style: normal; color: var(--blue);}
   .hero-lede {font-size: 1.18rem; line-height: 1.6; color: #3c4750; max-width: 760px; margin: 1.1rem 0 1.2rem;}
 

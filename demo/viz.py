@@ -139,7 +139,7 @@ def live_map(res, schemes=("baseline", "mobishift"), isd=500.0, stride=None, lab
                                      hovertemplate=("handovers" if j == 0 else "RLF") + ": %{y}<extra>" + L[s] + "</extra>"),
                           2, 1)
     ymax = max(int(cum[s][0][-1]) for s in schemes)
-    fig.update_xaxes(range=[0, times[-1] + res.dt], title_text="time (s)", row=2, col=1)
+    fig.update_xaxes(range=[0, times[-1] + res.dt], ticksuffix=" s", row=2, col=1)
     fig.update_yaxes(range=[0, max(ymax, 1) * 1.12], title_text="running total", row=2, col=1)
 
     # legend-only entries, so every symbol is explained even before the first event happens
@@ -185,17 +185,17 @@ def live_map(res, schemes=("baseline", "mobishift"), isd=500.0, stride=None, lab
     fig.update_xaxes(gridcolor=GRID, row=2, col=1)
     fig.update_yaxes(gridcolor=GRID, row=2, col=1)
     fig.update_layout(
-        template="plotly_white", height=900, margin=dict(l=10, r=10, t=150, b=110),
+        template="plotly_white", height=920, margin=dict(l=10, r=10, t=150, b=130),
         font=dict(family="Inter, Arial, sans-serif", color=INK),
         legend=dict(orientation="h", y=1.16, x=0.5, xanchor="center", yanchor="bottom"),
-        updatemenus=[dict(type="buttons", direction="left", x=0.0, y=-0.06, xanchor="left", yanchor="top",
+        updatemenus=[dict(type="buttons", direction="left", x=0.0, y=-0.09, xanchor="left", yanchor="top",
                           showactive=False,
                           buttons=[dict(label="▶ Play", method="animate",
                                         args=[None, dict(frame=dict(duration=150, redraw=True), fromcurrent=True,
                                                          transition=dict(duration=0))]),
                                    dict(label="❚❚ Pause", method="animate",
                                         args=[[None], dict(frame=dict(duration=0, redraw=False), mode="immediate")])])],
-        sliders=[dict(active=0, x=0.16, len=0.84, y=-0.06, yanchor="top", currentvalue=dict(visible=False),
+        sliders=[dict(active=0, x=0.16, len=0.84, y=-0.09, yanchor="top", currentvalue=dict(visible=False),
                       pad=dict(t=0, b=0),
                       steps=[dict(label=f"{k * res.dt:.0f} s" if round(k * res.dt * 10) % 50 == 0 else "",
                                   method="animate",

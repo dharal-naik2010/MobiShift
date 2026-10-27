@@ -4,12 +4,15 @@ primaryColor = "#2a78d6"
 backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f3f5f7"
 textColor = "#1f2328"
+font = "sans serif"
+baseRadius = "8px"
 
 [server]
 headless = true
 
 [client]
-toolbarMode = "minimal"
+toolbarMode = "viewer"
+showErrorDetails = "none"
 
 [browser]
 gatherUsageStats = false

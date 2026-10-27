@@ -81,4 +81,4 @@ Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhatt
 
 ## Team
 
-Javin Trivedi · Sania Tanweer · Dharal Naik. Implementation: Dharal Naik.
+Javin Trivedi · Sania Tanweer · Dharal Naik

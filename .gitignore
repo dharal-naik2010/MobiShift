@@ -8,6 +8,13 @@ __pycache__/
 data/
 models/saved/*
 !models/saved/.gitkeep
+# the models the dashboard loads are committed so it can be deployed (about 9 MB)
+!models/saved/*_meta.json
+!models/saved/sim_ho.json
+!models/saved/sim_target.json
+!models/saved/real_ho.joblib
+!models/saved/*_gru.pt
+!models/saved/*_test_proba.npy
 
 # macOS / editors
 .DS_Store

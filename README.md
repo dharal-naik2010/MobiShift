@@ -42,6 +42,10 @@ each user travels and the baseline's Hys/TTT, including the four Review 1 settin
 It reads `results/` and the trained models, so run the pipeline below first (or at least the
 model training, `controller.tune` and `controller.experiment` steps).
 
+**Deploy** (Streamlit Community Cloud): at share.streamlit.io create an app from this repo with main file
+`demo/app.py` and Python 3.12 (Advanced settings). It installs `demo/requirements.txt` (CPU-only PyTorch)
+and `packages.txt`; the trained models it needs are committed under `models/saved/`.
+
 ## Run
 
 ```bash
@@ -81,4 +85,4 @@ Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhatt
 
 ## Team
 
-Javin Trivedi · Sania Tanweer · Dharal Naik
+Javin Trivedi · Sania Tanweer · Dharal Naik 

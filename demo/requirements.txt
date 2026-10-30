@@ -1,0 +1,12 @@
+# Dashboard-only dependencies for Streamlit Community Cloud (entrypoint demo/app.py).
+# CPU-only PyTorch keeps the install small; scikit-learn is pinned to the version that saved real_ho.joblib.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn==1.9.1
+joblib>=1.4
+xgboost>=2.1
+streamlit>=1.40
+plotly>=6.0

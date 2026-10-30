@@ -78,8 +78,6 @@ pres.defineSlideMaster({
       color: BLUE, margin: 0, charSpacing: 1.5, valign: "top" }, text: "" } },
     { placeholder: { options: { name: "title", type: "title", x: M, y: 0.68, w: CW, h: 0.7, fontFace: "Arial",
       fontSize: 30, bold: true, color: INK, margin: 0, valign: "top", align: "left" }, text: "" } },
-    { text: { text: "MobiShift · Review 2", options: { x: M, y: 7.08, w: 5, h: 0.25, fontSize: 10, color: MUTED,
-      margin: 0 } } },
   ],
   slideNumber: { x: W - M - 0.6, y: 7.08, w: 0.6, h: 0.25, fontSize: 10, color: MUTED, align: "right" },
 });
@@ -167,8 +165,6 @@ s.addText("AI-Based Mobility-Aware Handover Prediction and Optimization in Cellu
 [[0, 24], [0.42, 17], [0.84, 10], [1.26, 3]].forEach(([dx, dy], i) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
   x: 10.9 + dx, y: 1.2 + dy * 0.06, w: 0.32, h: 1.95 - dy * 0.06, rectRadius: 0.05,
   fill: { color: i === 3 ? ORANGE : BLUE }, line: { color: i === 3 ? ORANGE : BLUE } }));
-text(s, "REVIEW 2 · IMPLEMENTATION AND RESULTS", { x: M, y: 1.45, w: 9, h: 0.3, fontSize: 13, bold: true,
-                                                   color: "8FB8EA", charSpacing: 1.5 });
 text(s, "Presented by", { x: M, y: 4.75, w: 6, h: 0.3, fontSize: 13, color: "9AA5AB" });
 text(s, [{ text: "Javin Trivedi  (RA2311003010867)", options: { breakLine: true } },
          { text: "Sania Tanweer  (RA2311003010872)", options: { breakLine: true } },
@@ -357,14 +353,8 @@ keyPoints(s, [
 // 12 ---------------------------------------------------------------- ablation
 s = content("Analysis", "Which part of MobiShift helps most?",
   "This is the honest analysis. Most of the improvement comes from choosing the setting by speed and from the guard. The AI adds a little more, mostly fewer dropped connections, but not in every run. AI-only does nothing, and the reason is on the slide.");
-s.addChart(pres.charts.BAR, [{ name: "Score", labels: order.map((k) => names[k]), values: order.map((k) => +S[k].cost.toFixed(3)) }], {
-  x: M, y: 1.65, w: 6.3, h: 4.9, barDir: "bar", catAxisOrientation: "maxMin", chartColors: ["2A78D6"],
-  showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: "1F2328", dataLabelFormatCode: "0.000",
-  catAxisLabelFontSize: 12, catAxisLabelColor: "1F2328", valAxisHidden: true, valGridLine: { style: "none" },
-  catGridLine: { style: "none" }, catAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt",
-  showTitle: true, title: "Score per method (lower is better)", titleFontSize: 13, titleColor: "5F6B73", titleFontFace: "+mn-lt",
-  valAxisMinVal: 0, barGapWidthPct: 45,
-});
+// an image like the deck's other charts: native charts show up blank in macOS Quick Look and some viewers
+image(s, "ablation_score.png", M, 1.75, 6.3, 4.9);
 keyPoints(s, [
   `Speed-based settings alone: ${pct(S.speed_only.change_vs_baseline_pct.cost)}.`,
   `Adding the ping-pong guard: ${pct(S.speed_guard.change_vs_baseline_pct.cost)}.`,
@@ -447,22 +437,33 @@ keyPoints(s, [
 
 // 18 ---------------------------------------------------------------- individual contribution (template)
 s = content("Individual contribution", "Who did what",
-  "TEMPLATE. Each member fills in their own column before submission.\n\nHow to present it: each member speaks for about 20 seconds about their own column — what they worked on and which slides they presented — and points to one result or file in the GitHub repository that shows it.");
-[["Javin Trivedi", "RA2311003010867"], ["Sania Tanweer", "RA2311003010872"], ["Dharal Naik", "RA2311003010893"]].forEach(([n, r], i) => {
+  "Each member speaks for about 20 seconds about their own column: what they built and which slides they present.");
+[["Javin Trivedi", "RA2311003010867", "Frontend and presentation", [
+    "Dashboard look and layout: pages, navigation, theme",
+    "Scoreboards and cards on the Live simulation page",
+    "Review 1 and Review 2 slide decks",
+  ], "1 to 6"],
+ ["Sania Tanweer", "RA2311003010872", "Graphs and core logic", [
+    "Simulator, A3 handover rule and MobiShift controller",
+    "AI models: training and evaluation",
+    "All result charts: heatmaps, model and result plots",
+  ], "7 to 13"],
+ ["Dharal Naik", "RA2311003010893", "Streamlit and deployment", [
+    "Streamlit dashboard and live simulation",
+    "Deployment: mobishift-ai.streamlit.app",
+    "GitHub repository, README, tests and docs",
+  ], "14 to 20"]].forEach(([n, r, role, did, slides], i) => {
   const x = M + i * 4.1, w = 3.85;
   text(s, n, { x, y: 1.7, w, h: 0.4, fontSize: 19, bold: true });
   text(s, r, { x, y: 2.1, w, h: 0.3, fontSize: 12, color: MUTED });
   s.addShape(pres.shapes.LINE, { x, y: 2.5, w, h: 0, line: { color: LINE, width: 1 } });
   text(s, "ROLE", { x, y: 2.65, w, h: 0.25, fontSize: 10.5, bold: true, color: MUTED, charSpacing: 1 });
-  text(s, "[ Write the role here ]", { x, y: 2.92, w, h: 0.4, fontSize: 15, color: "9AA5AB", italic: true });
+  text(s, role, { x, y: 2.92, w, h: 0.4, fontSize: 16, bold: true, color: BLUE });
   text(s, "CONTRIBUTED", { x, y: 3.55, w, h: 0.25, fontSize: 10.5, bold: true, color: MUTED, charSpacing: 1 });
-  s.addText([{ text: "[ Contribution 1 ]", options: { bullet: { indent: 16 }, breakLine: true } },
-             { text: "[ Contribution 2 ]", options: { bullet: { indent: 16 }, breakLine: true } },
-             { text: "[ Contribution 3 ]", options: { bullet: { indent: 16 } } }],
-            { x, y: 3.82, w, h: 1.4, fontSize: 15, color: "9AA5AB", italic: true, margin: 0, isTextBox: true,
-              valign: "top", paraSpaceAfter: 6 });
-  text(s, "PRESENTS", { x, y: 5.4, w, h: 0.25, fontSize: 10.5, bold: true, color: MUTED, charSpacing: 1 });
-  text(s, "[ Slides __ to __ ]", { x, y: 5.67, w, h: 0.4, fontSize: 15, color: "9AA5AB", italic: true });
+  s.addText(did.map((t, j) => ({ text: t, options: { bullet: { indent: 16 }, ...(j < did.length - 1 ? { breakLine: true } : {}) } })),
+            { x, y: 3.82, w, h: 2.0, fontSize: 15, color: INK, margin: 0, isTextBox: true, valign: "top", paraSpaceAfter: 6 });
+  text(s, "PRESENTS", { x, y: 5.95, w, h: 0.25, fontSize: 10.5, bold: true, color: MUTED, charSpacing: 1 });
+  text(s, `Slides ${slides}`, { x, y: 6.22, w, h: 0.4, fontSize: 15, color: INK });
 });
 
 // 19 ---------------------------------------------------------------- documentation and references
@@ -496,8 +497,6 @@ s.addText(refs.map((r, i) => ({ text: `[${i + 1}]  ${r}`, options: { breakLine: 
 // 20 ---------------------------------------------------------------- thanks
 s = pres.addSlide({ masterName: "DARK" });
 s.addText("Thank you", { placeholder: "title" });
-s.addText("Questions are welcome — the live dashboard is open for any scenario you'd like to try.", { placeholder: "body" });
-text(s, "github.com/dharal-naik2010/MobiShift", { x: M, y: 5.0, w: 8, h: 0.4, fontSize: 16, color: "8FB8EA" });
 s.addNotes("Offer to run any scenario the panel asks for on the Live simulation page (any number of users, speed, or baseline setting).");
 
 (async () => {

@@ -10,6 +10,7 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
 
 import pandas as pd
+import plotly.graph_objects as go
 
 from demo import viz
 from demo.live import run_manual
@@ -43,6 +44,19 @@ for metric, label in (("rlf_per_min", "Dropped connections (RLF) per user-min"),
     save(f, f"by_type_{metric.split('_')[0]}.png", 700, 430, margin=dict(l=70, r=20, t=20, b=60),
          legend=dict(orientation="h", y=1.08, x=0, yanchor="bottom"))
 save(viz.tradeoff(head, runs), "tradeoff.png", 900, 520, margin=dict(l=70, r=20, t=20, b=60))
+
+# ablation: score per method, same names and order as the deck's results table
+names = {"baseline": "Baseline A3 (best fixed)", "speed_only": "Speed-only", "speed_guard": "Speed + guard",
+         "ml_only": "AI-only", "mobishift": "MobiShift (XGBoost)", "mobishift_gru": "MobiShift (GRU)"}
+cost = [head["schemes"][k]["cost"] for k in names]
+f = go.Figure(go.Bar(y=list(names.values()), x=cost, orientation="h", marker_color=viz.PALETTE[0],
+                     text=[f"{v:.3f}" for v in cost], textposition="outside", textfont_color=viz.INK))
+f.update_yaxes(autorange="reversed")
+f.update_xaxes(visible=False, range=[0, max(cost) * 1.18])
+viz._style(f, showlegend=False)
+f.update_yaxes(showgrid=False)
+save(f, "ablation_score.png", 760, 560, margin=dict(l=10, r=20, t=50, b=10),
+     title=dict(text="Score per method (lower is better)", x=0.02, font=dict(size=16, color=viz.MUTED)))
 
 # live-demo map: manual setup, 60 km/h, baseline 4 dB / 640 ms, 240 users, last frame
 res = run_manual(240, 60, 60.0, 7, 4.0, 0.64, "mobishift")

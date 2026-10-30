@@ -40,10 +40,6 @@ st.markdown("""
   /* sidebar */
   [data-testid="stSidebar"] {background: #fbfcfd; border-right: 1px solid var(--line);}
   [data-testid="stSidebarNav"] a span {font-size: 0.93rem;}
-  .side-foot {color: var(--muted); font-size: 0.8rem; line-height: 1.55; margin-top: 0.8rem;}
-  .side-foot {color: var(--ink); line-height: 1.9;}
-  .side-head {font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-              color: var(--muted); margin-bottom: 0.3rem;}
 
   /* typography */
   .eyebrow {font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
@@ -110,7 +106,4 @@ pages = {
 }
 P.PAGES.update({(p.url_path or "overview"): p for group in pages.values() for p in group})
 nav = st.navigation(pages)
-with st.sidebar:
-    st.markdown("<div class='side-foot'><div class='side-head'>Project submitted by</div>"
-                "1. Javin Trivedi<br>2. Sania Tanweer<br>3. Dharal Naik</div>", unsafe_allow_html=True)
 nav.run()

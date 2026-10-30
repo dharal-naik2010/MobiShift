@@ -80,7 +80,8 @@ class GRUPredictor:
         import torch
         from models.train_gru import GRUNet
         torch.set_num_threads(1)                         # tiny batches: one thread is fastest
-        ck = torch.load(SAVED / f"{data}_gru.pt", weights_only=False)
+        # trained on a Mac GPU (mps); load onto the CPU so it also works on servers without one
+        ck = torch.load(SAVED / f"{data}_gru.pt", weights_only=False, map_location="cpu")
         self.name, self.threshold, self.features = "gru", float(ck["threshold"]), ck["features"]
         self.steps, self.mean, self.std = ck["steps"], ck["mean"], ck["std"]
         self.net = GRUNet(len(self.features), ck["hidden"], ck["layers"])

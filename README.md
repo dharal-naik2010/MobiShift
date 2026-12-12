@@ -1,5 +1,7 @@
 # MobiShift
 
+[![CI](https://github.com/dharal-naik2010/MobiShift/actions/workflows/ci.yml/badge.svg)](https://github.com/dharal-naik2010/MobiShift/actions/workflows/ci.yml)
+
 **AI-Based Mobility-Aware Handover Prediction and Optimization in Cellular Networks**
 Wireless Mobile Communication course project.
 

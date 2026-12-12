@@ -131,3 +131,16 @@ jobs:
           HOST: ${{ secrets.EC2_HOST }}
         run: |
           curl -fsS "http://$HOST/_stcore/health" && echo " -> live"
+
+  terraform:
+    name: Terraform (fmt + validate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - name: Format check
+        run: terraform -chdir=infra/terraform fmt -check -recursive
+      - name: Init (no backend, no credentials)
+        run: terraform -chdir=infra/terraform init -backend=false
+      - name: Validate
+        run: terraform -chdir=infra/terraform validate

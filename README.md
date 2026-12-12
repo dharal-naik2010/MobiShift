@@ -86,3 +86,16 @@ Mobility types: `pedestrian` (random waypoint, 3–6 km/h), `vehicular` (Manhatt
 ## Team
 
 Sania Tanweer · Javin Trivedi · Dharal Naik · Anish Sharan
+
+## Run with Docker
+
+No Python setup needed, only Docker:
+
+~~~bash
+docker build -t mobishift:dev .
+docker run -d --name mobishift -p 8501:8501 mobishift:dev
+# open http://localhost:8501 (health check: curl localhost:8501/_stcore/health)
+~~~
+
+The image uses Python 3.12, CPU-only PyTorch and `demo/requirements.txt`, runs as a non-root user,
+and has a health check on Streamlit's `/_stcore/health` endpoint.

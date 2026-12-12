@@ -96,3 +96,38 @@ jobs:
           docker tag mobishift:ci "$IMAGE:latest"
           docker push "$IMAGE:sha-$SHORT_SHA"
           docker push "$IMAGE:latest"
+
+  deploy:
+    name: Deploy to AWS EC2
+    runs-on: ubuntu-latest
+    needs: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy the exact image built for this commit
+        env:
+          HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          TAG="sha-${GITHUB_SHA::7}"
+          echo "Deploying $TAG"
+          ssh -i ~/.ssh/deploy_key ubuntu@"$HOST" "bash -s -- $TAG" < deploy/deploy.sh
+
+      - name: Verify from the internet
+        env:
+          HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          curl -fsS "http://$HOST/_stcore/health" && echo " -> live"

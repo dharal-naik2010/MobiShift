@@ -12,6 +12,8 @@ data/
 tests/
 docs/
 review1/
+!review1/figures/problem.png
+!review1/figures/architecture.png
 review2/
 report/
 ~$*

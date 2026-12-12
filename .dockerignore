@@ -21,3 +21,9 @@ report/
 # Docker files themselves
 Dockerfile
 .dockerignore
+
+# Infrastructure and deployment code (not needed inside the app image)
+infra/
+k8s/
+deploy/
+.github/

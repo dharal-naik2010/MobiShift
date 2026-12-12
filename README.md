@@ -101,3 +101,16 @@ docker run -d --name mobishift -p 8501:8501 mobishift:dev
 
 The image uses Python 3.12, CPU-only PyTorch and `demo/requirements.txt`, runs as a non-root user,
 and has a health check on Streamlit's `/_stcore/health` endpoint.
+
+## Run on Kubernetes (local, kind)
+
+~~~bash
+kind create cluster --config k8s/kind-config.yaml        # 1 control plane + 2 workers
+docker build -t mobishift:v1 . && kind load docker-image mobishift:v1 --name mobishift
+helm upgrade --install metrics-server metrics-server/metrics-server -n kube-system --set 'args={--kubelet-insecure-tls}'
+kubectl apply -f k8s/app/                                # namespace, deployment, service, HPA
+# open http://localhost:8080
+~~~
+
+The Deployment runs 2–4 replicas (HPA on CPU) with startup/readiness/liveness probes on
+`/_stcore/health`, resource requests/limits, a non-root security context and zero-downtime rolling updates.

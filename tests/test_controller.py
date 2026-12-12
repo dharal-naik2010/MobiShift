@@ -1,6 +1,5 @@
 """Phase 3 checks: the engine matches run_a3, online features match the dataset, policies behave."""
 import numpy as np
-import pandas as pd
 import pytest
 
 from controller.engine import run_policy

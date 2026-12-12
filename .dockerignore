@@ -1,0 +1,21 @@
+# Version control and local environments
+.git
+.venv
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.vscode/
+
+# Large or non-runtime folders (not needed to run the dashboard)
+data/
+tests/
+docs/
+review1/
+review2/
+report/
+~$*
+
+# Docker files themselves
+Dockerfile
+.dockerignore

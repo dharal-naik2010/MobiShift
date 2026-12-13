@@ -27,3 +27,6 @@ models/saved/*
 *.tfstate.*
 crash.log
 tfplan
+
+# CI test reports
+reports/

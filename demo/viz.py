@@ -338,4 +338,3 @@ def real_trace(d: pd.DataFrame, prob: np.ndarray | None, threshold: float | None
     fig.update_xaxes(title_text="time in stretch (s)", row=2, col=1)
     return _style(fig, height=580, hovermode="x unified", margin=dict(l=60, r=20, t=100, b=50),
                   legend=dict(orientation="h", y=1.12, yanchor="bottom", x=0))
-import os  # unused on purpose: Jenkins should fail the Lint stage

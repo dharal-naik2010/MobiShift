@@ -198,8 +198,4 @@ The docker.sock mount is for local practice only; production Jenkins uses separa
 
 ## Team
 
-Wireless Mobile Communication course project.
-
 Sania Tanweer · Javin Trivedi · Dharal Naik · Anish Sharan
-
-Implementation and DevOps pipeline: Dharal Naik.

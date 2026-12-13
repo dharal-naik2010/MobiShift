@@ -15,18 +15,20 @@ pipeline {
 
   environment {
     IMAGE = "mobishift:jenkins-${env.BUILD_NUMBER}"
+    PIP_DEFAULT_TIMEOUT = "60"
+    PIP_RETRIES = "5"
   }
 
   stages {
     stage('Lint') {
-      agent { docker { image 'python:3.12-slim'; reuseNode true } }
+      agent { docker { image 'python:3.12-slim'; args '-v pip-cache:/root/.cache/pip'; reuseNode true } }
       steps {
         sh 'pip install --quiet ruff && ruff check .'
       }
     }
 
     stage('Test') {
-      agent { docker { image 'python:3.12-slim'; reuseNode true } }
+      agent { docker { image 'python:3.12-slim'; args '-v pip-cache:/root/.cache/pip'; reuseNode true } }
       steps {
         sh '''
           apt-get update -qq && apt-get install -y -qq libgomp1 >/dev/null

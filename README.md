@@ -114,3 +114,13 @@ kubectl apply -f k8s/app/                                # namespace, deployment
 
 The Deployment runs 2–4 replicas (HPA on CPU) with startup/readiness/liveness probes on
 `/_stcore/health`, resource requests/limits, a non-root security context and zero-downtime rolling updates.
+
+## Monitoring (Prometheus + Grafana on the kind cluster)
+
+~~~bash
+helm upgrade --install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace \
+  --set grafana.adminPassword='<choose-one>' --set alertmanager.enabled=false
+kubectl apply -f k8s/monitoring/mobishift-alerts.yaml     # CPU saturation, replicas unavailable, restart loops
+kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80                       # dashboards
+kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090  # PromQL, alerts
+~~~

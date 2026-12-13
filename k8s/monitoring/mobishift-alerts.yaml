@@ -1,0 +1,38 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: mobishift-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring   # the Operator only loads rules carrying the Helm release label
+spec:
+  groups:
+    - name: mobishift
+      rules:
+        - alert: MobiShiftHighCPU
+          expr: |
+            sum(rate(container_cpu_usage_seconds_total{namespace="mobishift", container="mobishift"}[2m]))
+              / sum(kube_pod_container_resource_requests{namespace="mobishift", resource="cpu"}) > 0.5
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "MobiShift CPU is saturated"
+            description: "Pods are using {{ $value | humanizePercentage }} of requested CPU (HPA target 60%)."
+
+        - alert: MobiShiftReplicasUnavailable
+          expr: kube_deployment_status_replicas_available{namespace="mobishift", deployment="mobishift"} < 2
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "MobiShift has fewer than 2 available replicas"
+            description: "Only {{ $value }} replica(s) available: users may see errors."
+
+        - alert: MobiShiftPodRestarting
+          expr: increase(kube_pod_container_status_restarts_total{namespace="mobishift"}[10m]) > 2
+          labels:
+            severity: warning
+          annotations:
+            summary: "MobiShift pod {{ $labels.pod }} is restarting repeatedly"
+            description: "More than 2 restarts in 10 minutes: check kubectl logs and describe (CrashLoopBackOff / OOMKilled)."

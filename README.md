@@ -124,3 +124,16 @@ kubectl apply -f k8s/monitoring/mobishift-alerts.yaml     # CPU saturation, repl
 kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80                       # dashboards
 kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090  # PromQL, alerts
 ~~~
+
+## Jenkins (self-hosted CI, mirrors GitHub Actions)
+
+~~~bash
+docker build -t mobishift-jenkins:lts ci/jenkins          # Jenkins LTS + docker-cli + pipeline plugins
+docker run -d --name jenkins -u root -p 8090:8080 \
+  -v jenkins_home:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock mobishift-jenkins:lts
+# http://localhost:8090 → Pipeline job from SCM (this repo, Script Path: Jenkinsfile)
+~~~
+
+`Jenkinsfile` stages: Lint (ruff) → Test (pytest, JUnit report) → Build image → Smoke test, run in
+`python:3.12-slim` Docker agents and triggered by SCM polling. GitHub Actions remains the production CI/CD.
+The docker.sock mount is for local practice only; production Jenkins uses separate agents.

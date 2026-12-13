@@ -27,3 +27,6 @@ infra/
 k8s/
 deploy/
 .github/
+ci/
+Jenkinsfile
+reports/

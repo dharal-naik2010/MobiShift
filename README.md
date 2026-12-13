@@ -1,6 +1,11 @@
 # MobiShift
 
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mobishift.streamlit.app)
 [![CI](https://github.com/dharal-naik2010/MobiShift/actions/workflows/ci.yml/badge.svg)](https://github.com/dharal-naik2010/MobiShift/actions/workflows/ci.yml)
+
+**Live demo:** [mobishift.streamlit.app](https://mobishift.streamlit.app) (Streamlit Community Cloud; if the app
+is asleep, click "Yes, get this app back up" and wait about a minute). The same dashboard is also deployed by the
+CI/CD pipeline to AWS EC2, which is started on demand for demos (see [DevOps](#devops)).
 
 **AI-Based Mobility-Aware Handover Prediction and Optimization in Cellular Networks**
 

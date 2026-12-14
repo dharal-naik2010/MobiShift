@@ -206,4 +206,4 @@ The docker.sock mount is for local practice only; production Jenkins uses separa
 
 ## Team
 
-Sania Tanweer · Javin Trivedi · Dharal Naik · Anish Sharan
+Sania Tanweer · Javin Trivedi · Dharal Naik · Anish Sharan · Ushika Lunawat
